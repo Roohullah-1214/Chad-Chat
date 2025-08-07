@@ -1,0 +1,13 @@
+<div class="notification_container" id="notification">
+  <span class="icon"></span>
+  <h3></h3>
+</div>
+
+<% if (typeof message !== 'undefined' && message) { %>
+<script>
+  window.addEventListener("DOMContentLoaded", () => {
+    const message = <%- JSON.stringify(message) %>;
+    showNotification(message);
+  });
+</script>
+<% } %>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- css -->
+    <link rel="stylesheet" href="/css/form.css" />
+    <link rel="stylesheet" href="/css/home.css" />
+    <link rel="stylesheet" href="/css/notification.css" />
+    <link rel="stylesheet" href="/css/confirmation.css" />
+    <link rel="stylesheet" href="/css/single_post.css" />
+    <!-- js -->
+    <script src="/js/create_form.js"></script>
+    <script src="/js/notification.js"></script>
+    <script src="/js/update_form.js"></script>
+    <script src="/js/confirmation.js"></script>
+    <script src="/js/single_post.js"></script>
+    <title>Chad Chat Blog App</title>
+    <!-- ejs -->
+    <%- include("partials/form") %> <%- include("partials/notification") %> <%-
+    include("partials/confirmation") %> <%- include("partials/single_post") %>
+  </head>
+  <body>
+    <div id="appName">Chad Chat</div>
+
+    <!-- profile icon -->
+    <% if (username) { %>
+    <div
+      class="profile-icon"
+      onclick="window.location.href='/logout'"
+      title="logout"
+    >
+      <%= username.charAt(0).toUpperCase() %>
+    </div>
+    <% } %>
+
+    <!-- viewing all post -->
+    <% if (!posts || posts.length === 0) { %>
+    <h3 style="text-align: center">No posts available. Please add one.</h3>
+    <% } else { %>
+    <div class="allPost">
+      <% posts.forEach(post => { %>
+      <div class="card">
+        <div class="card-header">
+          <div class="title"><%= post.title %></div>
+          <div class="meta">
+            <div>by <%= post.name %></div>
+            <div><%= 'just now' %></div>
+          </div>
+        </div>
+        <div class="description"><%= post.description %></div>
+        <div class="card-buttons">
+          <button
+            class="view"
+            data-date="<%= post.createdAt %>"
+            data-title="<%= post.title %>"
+            data-name="<%= post.name %>"
+            data-description="<%= post.description %>"
+          >
+            VIEW
+          </button>
+
+          <% if (username == post.name) { %>
+          <button
+            class="update"
+            data-id="<%= post._id %>"
+            data-title="<%= post.title %>"
+            data-name="<%= post.name %>"
+            data-description="<%= post.description %>"
+          >
+            UPDATE
+          </button>
+
+          <button class="delete" data-id="<%= post._id %>">DELETE</button>
+          <% } %>
+        </div>
+      </div>
+      <% }) %>
+    </div>
+    <% } %>
+
+    <!-- post creation button -->
+    <div class="create_container">
+      <div class="plus_icon">+</div>
+      <div class="create_label">create post</div>
+    </div>
+  </body>
+</html>

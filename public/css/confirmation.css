@@ -1,0 +1,53 @@
+.confirmation_container {
+  position: fixed;
+  display: none;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border: 2px solid #ccc;
+  background-color: #f2f8fd;
+  width: 300px;
+  padding: 20px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  border-radius: 10px;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  z-index: 1000;
+}
+
+.confirmation_container h3 {
+  margin: 0 0 20px;
+  font-size: 20px;
+  font-weight: 900;
+  color: #333;
+}
+
+.confirmation_container button {
+  padding: 10px 20px;
+  margin: 0 10px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background-color 0.3s ease;
+}
+
+#yes {
+  background-color: #4caf50;
+  color: white;
+  font-weight: bold;
+}
+
+#yes:hover {
+  background-color: #137518;
+}
+
+#cancel {
+  background-color: #f44336;
+  color: white;
+  font-weight: bold;
+}
+
+#cancel:hover {
+  background-color: #b52722;
+}

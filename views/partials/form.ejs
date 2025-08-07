@@ -1,0 +1,28 @@
+<div class="overlay" id="overlay">
+  <div class="form_container" id="formContainer">
+    <form action="/home/new" method="POST" id="postForm">
+      <span class="close_button">&times;</span>
+
+      <h3>Creating a post</h3>
+
+      <div class="input_field">
+        <label for="title" class="labels">Enter title of the post</label>
+        <input type="text" name="title" class="inputs" id="title" required />
+      </div>
+
+      <div class="input_field">
+        <label for="description" class="labels"
+          >Enter description about the post</label
+        >
+        <textarea
+          name="description"
+          class="inputs"
+          id="description"
+          required
+        ></textarea>
+      </div>
+
+      <button id="submitBtn" type="submit">Post</button>
+    </form>
+  </div>
+</div>

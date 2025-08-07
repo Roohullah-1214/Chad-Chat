@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login - Blog App</title>
+    <style>
+      * {
+        box-sizing: border-box;
+        font-family: "Segoe UI", sans-serif;
+      }
+
+      body {
+        margin: 0;
+        padding: 0;
+        background: linear-gradient(135deg, #f3f4f6, #e0e7ff);
+        height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+      }
+
+      .auth_cont {
+        background-color: #fff;
+        padding: 30px 40px;
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        width: 100%;
+        max-width: 400px;
+      }
+
+      h1 {
+        margin-bottom: 25px;
+        margin-top: -5px;
+        text-align: center;
+        color: #333;
+      }
+
+      .auth-input {
+        display: flex;
+        flex-direction: column;
+        margin-bottom: 20px;
+      }
+
+      .auth-input label {
+        margin-bottom: 6px;
+        color: #555;
+        font-size: 14px;
+      }
+
+      .auth-input input {
+        padding: 10px;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        font-size: 15px;
+        transition: border-color 0.3s;
+      }
+
+      .auth-input input:focus {
+        border-color: #6366f1;
+        box-shadow: 0 0 0 2px rgba(58, 125, 240, 0.2);
+        outline: none;
+      }
+
+      .auth-button {
+        width: 100%;
+        padding: 12px;
+        background-color: #6366f1;
+        color: white;
+        font-size: 16px;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: background-color 0.3s;
+      }
+
+      .auth-button:hover {
+        background-color: #4f46e5;
+      }
+
+      .auth-footer {
+        margin-top: 25px;
+        text-align: center;
+        font-size: 14px;
+        color: #444;
+      }
+
+      .auth-footer button {
+        background: none;
+        border: none;
+        color: #6366f1;
+        font-weight: bold;
+        cursor: pointer;
+        font-size: 14px;
+        margin-left: 5px;
+      }
+
+      .auth-footer button:hover {
+        text-decoration: underline;
+      }
+
+      #login {
+        display: none;
+        transition: display 0.5s ease;
+      }
+
+      #signup {
+        display: block;
+        transition: display 0.5s ease;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="auth_cont" id="login">
+      <form action="/signup" method="POST">
+        <h1>SIGN UP</h1>
+
+        <div class="auth-input" id="auth_username">
+          <label for="username">Username</label>
+          <input type="text" id="username" required />
+        </div>
+
+        <div class="auth-input">
+          <label for="email">Email</label>
+          <input type="email" id="email" required />
+        </div>
+
+        <div class="auth-input">
+          <label for="password">Password</label>
+          <input type="password" id="password" required />
+        </div>
+
+        <button class="auth-button">Login</button>
+      </form>
+
+      <div class="auth-footer">
+        Don't have an account?
+        <button onclick="toggle_login()">Signup</button>
+      </div>
+    </div>
+
+    <div class="auth_cont" id="signup">
+      <form action="/login" method="POST">
+        <h1>LOGIN</h1>
+
+        <div class="auth-input">
+          <label for="email">Email</label>
+          <input type="email" id="email" required />
+        </div>
+
+        <div class="auth-input">
+          <label for="password">Password</label>
+          <input type="password" id="password" required />
+        </div>
+
+        <button class="auth-button">Sign up</button>
+      </form>
+
+      <div class="auth-footer">
+        Already have an account?
+        <button onclick="toggle_signup()">Login</button>
+      </div>
+    </div>
+
+    <script>
+      const login_container = document.getElementById("login");
+      const signup_container = document.getElementById("signup");
+
+      function toggle_login() {
+        login_container.style.display = "none";
+        signup_container.style.display = "block";
+      }
+
+      function toggle_signup() {
+        login_container.style.display = "block";
+        signup_container.style.display = "none";
+      }
+    </script>
+  </body>
+</html>

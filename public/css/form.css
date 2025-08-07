@@ -1,0 +1,118 @@
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  width: 100vw;
+  background-color: rgba(0, 0, 0, 0.5); /* dull effect */
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.form_container {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border: solid 2px black;
+  border-radius: 20px;
+  width: 400px;
+  background-color: whitesmoke;
+  padding: 20px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.form_container h3 {
+  text-align: center;
+  margin-bottom: 20px;
+  font-family: Arial, sans-serif;
+  color: #000000;
+  font-weight: bold;
+}
+
+.close_button {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  font-size: 30px;
+  font-weight: bold;
+  color: #333;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.close_button:hover {
+  color: red;
+}
+
+.input_field {
+  margin-bottom: 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+.labels {
+  margin-bottom: 6px;
+  font-size: 14px;
+  color: #000000;
+  font-weight: 500;
+  font-family: Arial, sans-serif;
+}
+
+.inputs {
+  padding: 10px;
+  border: 1px solid #b68d8d;
+  border-radius: 8px;
+  font-size: 15px;
+  transition: border-color 0.3s, box-shadow 0.3s;
+  font-family: Arial, sans-serif;
+}
+
+.inputs:focus {
+  border-color: #3a7df0;
+  box-shadow: 0 0 0 2px rgba(58, 125, 240, 0.2);
+  outline: none;
+}
+
+textarea.inputs {
+  resize: vertical;
+  min-height: 80px;
+}
+
+.form_container button {
+  position: relative;
+  width: 100%;
+  padding: 12px;
+  font-size: 16px;
+  background-color: #3a7df0;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: Arial, sans-serif;
+  overflow: hidden;
+  z-index: 0;
+  transition: color 0.3s ease;
+}
+
+.form_container button::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background-color: #1d458e;
+  z-index: -1;
+  transition: left 0.4s ease;
+}
+
+.form_container button:hover::before {
+  left: 0;
+}
+
+.form_container button:hover {
+  color: #fff;
+}
